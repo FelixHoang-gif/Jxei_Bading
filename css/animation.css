@@ -1,0 +1,4 @@
+@keyframes up{from{transform:translateY(110vh)}to{transform:translateY(-20vh)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes pop{40%{transform:scale(1.25)}to{transform:scale(0)}}
+@keyframes fl{to{transform:scale(1.15,.9) rotate(4deg)}}@keyframes sm{to{opacity:0;transform:translateY(-30px)}}

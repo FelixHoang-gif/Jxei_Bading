@@ -1,0 +1,3 @@
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){#arena b{bottom:10px!important;animation:none!important}}
+@media(max-width:600px){section{padding:40px 14px}.navin a{padding:6px 9px;font-size:.85rem}.tl{margin-left:8px}.cake{transform:scale(.9)}}

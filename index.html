@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Birthday Experience 🎂</title>
+<meta name="claude:search" content="Trang web chúc mừng sinh nhật tương tác, đáng yêu và nhiều màu sắc. Người nhận mở hộp quà, thổi nến, xem ảnh, làm trắc nghiệm, chơi game, viết lời nhắn và mở khóa thành tựu. Giống một mini-site sinh nhật cá nhân hóa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<div id="wel">
+  
+  <h1>HEY! SOMEONE SPECIAL HAS A BIRTHDAY!</h1>
+  <div class="pet">🐻</div>
+  <div class="gift" id="gift"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="15" y="55" width="90" height="58" rx="6" fill="#ff5fa2"/><rect x="54" y="55" width="12" height="58" fill="#ffd23f"/><g class="lid"><rect x="8" y="38" width="104" height="22" rx="6" fill="#ff8fbf"/><rect x="54" y="38" width="12" height="22" fill="#ffd23f"/><ellipse cx="44" cy="30" rx="16" ry="9" fill="#ffd23f" transform="rotate(-20 44 30)"/><ellipse cx="76" cy="30" rx="16" ry="9" fill="#ffd23f" transform="rotate(20 76 30)"/><circle cx="60" cy="33" r="7" fill="#e0a800"/></g></svg></div>
+  <button id="openBtn">OPEN YOUR GIFT</button>
+</div>
+
+<nav>
+  <div class="navin" id="navin"></div><div id="bar"></div>
+</nav>
+<div id="pct">0%</div>
+<button id="top" aria-label="Back to Top">⬆ Top</button>
+
+<section id="hero" data-n="Chào mừng">
+  <div class="pet">🎂</div>
+  <h1 id="heroName"></h1>
+  <p class="wish" id="heroWish"></p>
+  <button id="heroBtn">🎉 Bắn confetti</button>
+</section>
+
+<section id="cake" data-n="Bánh kem">
+  <h2>Bánh sinh nhật</h2><p class="sub">Ước một điều, rồi thổi nến nhé!</p>
+  <div class="c" id="cakeBox">
+    <div class="cake"><div class="cn" id="candles"></div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div></div>
+    <p><button id="blow">💨 Thổi nến</button> <button class="alt" id="relight">🔥 Thắp lại</button></p>
+    <p id="cakeMsg" class="big"></p>
+  </div>
+</section>
+
+<section id="gallery" data-n="Ảnh">
+  <h2>Memory Gallery</h2><p class="sub">Bấm vào từng ảnh để xem. Muốn dùng ảnh thật, điền link vào mục img trong CONFIG.</p>
+  <div class="grid" id="phs"></div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <div class="lb-content">
+    <img id="lbImg" alt="">
+    <div id="lbE" style="font-size:6rem"></div>
+    <p id="lbT"></p>
+    <button id="lbX" type="button">Đóng</button>
+  </div>
+</div>
+
+<section id="timeline" data-n="Hành trình">
+  <h2>Friendship Timeline</h2><p class="sub">Từ lần gặp đầu tiên đến hôm nay</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="quiz" data-n="Quiz">
+  <h2>Friendship Quiz</h2><p class="sub">Cậu hiểu tớ đến đâu?</p>
+  <div class="card" id="qz"></div>
+</section>
+
+<section id="compliment" data-n="Lời khen">
+  <h2>Compliment Machine</h2><p class="sub">Bấm nút để nhận một lời khen</p>
+  <div class="card c"><div class="big" id="cmp">✨</div><button id="cmpBtn">Cho tớ lời khen!</button></div>
+</section>
+
+<section id="gifts" data-n="Quà bí mật">
+  <h2>Secret Gift Box</h2><p class="sub">4 hộp quà, mỗi hộp một bất ngờ. <span id="gcnt">0/4</span></p>
+  <div class="grid" id="gb"></div>
+</section>
+
+<section id="letter" data-n="Thư">
+  <h2>Secret Letter</h2><p class="sub">Bấm vào phong thư</p>
+  <button id="env" aria-label="Mở thư">💌</button><div class="letter" id="lt"></div>
+</section>
+
+<section id="wish" data-n="Ước nguyện">
+  <h2>Wish Jar</h2><p class="sub">Viết điều ước, thả vào lọ. Lọ nhớ ước nguyện của cậu.</p>
+  <div class="jar" id="jar"></div>
+  <div style="display:flex;gap:8px;max-width:480px;margin:auto"><input id="wi" maxlength="80" placeholder="Điều ước của cậu..."><button id="wb">Thả</button></div>
+  <div id="wl" style="max-width:480px;margin:10px auto"></div>
+</section>
+
+<section id="games" data-n="Game">
+  <h2>Mini Games</h2><p class="sub">3 trò chơi, chơi lại thoải mái</p>
+  <div class="card c"><h3>1. Lật hình</h3><div class="mem" id="mem"></div><p id="mm"></p><button class="alt" id="mr">Chơi lại</button></div>
+  <div class="card c" style="margin-top:14px"><h3>2. Bắn bóng bay</h3><p id="bs">Bấm Bắt đầu, có 15 giây.</p><div id="arena"></div><button id="bb">Bắt đầu</button></div>
+  <div class="card c" style="margin-top:14px"><h3>3. Đoán số (1 đến 20)</h3><div style="display:flex;gap:8px;max-width:300px;margin:auto"><input id="gn" type="number" min="1" max="20"><button id="gg">Đoán</button></div><p id="gm"></p><button class="alt" id="gr">Chơi lại</button></div>
+</section>
+
+<section id="music" data-n="Nhạc">
+  <h2>Birthday Music Player</h2>
+  <div class="card c"><div class="big" id="mst">🎵 Đang tắt</div><button id="mp">▶ Phát</button> <input type="range" id="vol" min="0" max="1" step=".05" value=".5" style="width:140px;vertical-align:middle" aria-label="Âm lượng"></div>
+</section>
+
+<section id="guestbook" data-n="Lời nhắn">
+  <h2>Guestbook</h2><p class="sub">Lưu ngay trên máy này</p>
+  <div class="card"><input id="gname" placeholder="Tên" style="margin-bottom:8px"><textarea id="gtxt" rows="2" placeholder="Lời nhắn..."></textarea><p><button id="gsend">Gửi lời nhắn</button> <button class="alt" id="gclr">Xóa hết</button></p><div id="gl"></div></div>
+</section>
+
+<section id="card" data-n="Thẻ">
+  <h2>Personality Card</h2><p class="sub">Bấm để đổi thẻ</p>
+  <div class="card c" id="pc" style="max-width:340px;margin:auto"></div>
+  <p class="c"><button id="pcb">🔄 Rút thẻ khác</button></p>
+</section>
+
+<section id="booth" data-n="Photo Booth">
+  <h2>Photo Booth</h2><p class="sub">Chọn ảnh, bấm sticker rồi chạm lên ảnh để đặt</p>
+  <div class="c"><input type="file" id="pf" accept="image/*" style="max-width:320px"><p id="stk"></p><canvas id="pb" width="320" height="320"></canvas><p><button id="pd">⬇ Lưu ảnh</button> <button class="alt" id="pcl">Xóa sticker</button></p></div>
+</section>
+
+<section id="ach" data-n="Thành tựu">
+  <h2>Birthday Achievements</h2><p class="sub">Khám phá để mở khóa tất cả</p>
+  <div class="badges" id="bds"></div>
+  <p class="c"><button class="yl" id="sg" style="display:none">🎁 Nhận quà đặc biệt</button></p>
+  <div class="letter" id="sgt"></div>
+</section>
+
+<section id="finale" data-n="Kết thúc">
+  <canvas id="fw"></canvas>
+  <div class="c" style="margin-top:20px">
+    <h2>THANK YOU FOR BEING MY BEST FRIEND!</h2>
+    <p class="wish">Another year older, another year more awesome!</p>
+    <p class="wish" style="font-weight:700">Chúc bà có một tuổi mới thật rực rỡ!</p>
+    <button id="fin">🎆 Bắn pháo hoa</button> <button class="yl" id="rep">🔁 REPLAY THE EXPERIENCE</button> <button class="alt" id="shr">🔗 SHARE THIS GIFT</button>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/music.js"></script>
+<script src="js/birthday.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>
